@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-ivory-100 text-ink-800 dark:bg-[#10141C] dark:text-ivory-100;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ivory-400/70 dark:bg-ink-600/70 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-300 dark:bg-ink-500;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white dark:bg-[#171C26] border border-ivory-300/90 dark:border-[#262E3D] rounded-xl shadow-[0_1px_2px_rgba(28,49,68,0.04)];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-plum-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-plum-700 active:bg-plum-800 focus:outline-none focus:ring-2 focus:ring-plum-400 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white dark:bg-[#1E2532] border border-ivory-300 dark:border-[#2F3A4D] px-3.5 py-2 text-sm font-medium text-ink-700 dark:text-ivory-100 hover:bg-ivory-200/70 dark:hover:bg-[#262F40] focus:outline-none focus:ring-2 focus:ring-ink-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-ink-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-ivory-300 dark:border-[#2F3A4D] bg-white dark:bg-[#121721] px-3 py-2 text-sm text-ink-800 dark:text-ivory-100 placeholder:text-ink-300 dark:placeholder:text-ink-400 focus:border-plum-500 focus:outline-none focus:ring-2 focus:ring-plum-200 dark:focus:ring-plum-800/50 transition-colors;
+  }
+  .label-text {
+    @apply block text-xs font-medium text-ink-600 dark:text-ivory-300 mb-1;
+  }
+}
+
+/* Printable document styles */
+@media print {
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
