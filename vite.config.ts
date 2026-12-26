@@ -7,4 +7,16 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+          spreadsheet: ['xlsx'],
+          ui: ['lucide-react', 'date-fns', 'zod', 'zustand'],
+        },
+      },
+    },
+  },
 });

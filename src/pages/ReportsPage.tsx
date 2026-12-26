@@ -184,7 +184,7 @@ export const ReportsPage: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="#E8E0D2" vertical={false} />
                   <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                   <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip formatter={(v: number) => formatCurrency(v)} />
+                  <Tooltip formatter={(v) => formatCurrency(Number(v ?? 0))} />
                   <Bar dataKey="Sales" fill="#1C3144" radius={[6, 6, 0, 0]} />
                   <Bar dataKey="Collected" fill="#6B2D5C" radius={[6, 6, 0, 0]} />
                 </BarChart>

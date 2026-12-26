@@ -466,7 +466,7 @@ export const DashboardPage: React.FC = () => {
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#4E7A9C' }} />
                 <YAxis tick={{ fontSize: 11, fill: '#4E7A9C' }} />
                 <Tooltip
-                  formatter={(v: number) => formatCurrency(v)}
+                  formatter={(v) => formatCurrency(Number(v ?? 0))}
                   contentStyle={{ borderRadius: 10, border: '1px solid #E8E0D2', fontSize: 12 }}
                 />
                 <Bar dataKey="School" fill="#6B2D5C" radius={[6, 6, 0, 0]} />
